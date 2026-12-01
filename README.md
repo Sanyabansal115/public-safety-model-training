@@ -502,3 +502,9 @@ accordingly.
 
 **COMP247 — Supervised Learning**
 Centennial College — Semester 4
+## What I built (Praise Ayoola)
+I implemented `public_safety_ml.py` for Deliverables 1 to 3 (see the `Praise` branch):
+- **Exploration and cleaning:** profiled all columns and designed a missing value strategy based on what each group of blanks means (for example, absent flags become "No", role specific fields become "Not Applicable", and only genuinely missing data is imputed).
+- **Visualization:** severity by year, collisions by hour, contributing factors, a correlation heatmap and top neighbourhoods.
+- **Preprocessing:** removed outcome leaking columns, extracted `HOUR` from `TIME`, grouped rare categories, split train and test by crash (`ACCNUM`) with `GroupShuffleSplit`, built a `ColumnTransformer` pipeline, and applied SMOTE to the training set only.
+- **Modelling:** tuned logistic regression, decision tree, SVM, random forest and an MLP neural network with GridSearchCV and RandomizedSearchCV on fatal class F1. I evaluated them on the untouched test set with precision, recall, F1, ROC AUC and ROC curves, and plotted random forest feature importance.
